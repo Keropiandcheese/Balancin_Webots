@@ -28,6 +28,8 @@ TURN_HOLD = 0.3 # Tiempo que se mantiene el giro tras soltar la tecla (s)
 TURN_FILTER = 0.05 # Suavizado progresivo del comando de giro (0 a 1)
 TURN_SIGN = 1.0 # Sentido del giro
 
+stopped = False # True cuando se pulsa S: motores detenidos
+
 # --- Inicialización de robot, sensores y actuadores ---
 robot = Robot()
 
@@ -71,14 +73,14 @@ turn_target = 0.0
 turn_timer = 0.0
 turn_cmd = 0.0 # Comando de giro suavizado
 
-print("ARRIBA/ABAJO: Empujones | IZQUIERDA/DERECHA: Giro suave")
+print("ARRIBA/ABAJO: Empujones | IZQUIERDA/DERECHA: Giro suave | S: Stop")
 
 # --- Bucle principal de control ---
 while robot.step(TIME_STEP) != -1:
     _, pitch, _ = imu.getRollPitchYaw() # Ángulo de inclinación frontal/trasera (rad)
     x = 0.5 * (left_sensor.getValue() + right_sensor.getValue()) # Posición promedio de ruedas
 
-    # Lee teclas en cola y actualiza empujones o consignas de giro
+    # Lee teclas en cola y actualiza empujones, giros o parada
     key = keyboard.getKey()
     while key != -1:
         if key == Keyboard.UP and push_timer <= 0:
@@ -99,7 +101,17 @@ while robot.step(TIME_STEP) != -1:
                 print("Giro derecha")
             turn_target = -TURN_MAX * TURN_SIGN
             turn_timer = TURN_HOLD
+        elif key in (ord("S"), ord("s")):
+            if not stopped:
+                print("STOP: motores detenidos")
+            stopped = True
         key = keyboard.getKey()
+
+    # Si se pulsó S, detiene los motores y omite el control (el robot cae)
+    if stopped:
+        left.setVelocity(0.0)
+        right.setVelocity(0.0)
+        continue
 
     # Decrementa el temporizador del empujón hasta resetear el offset
     if push_timer > 0:
