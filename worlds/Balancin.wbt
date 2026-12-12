@@ -1,0 +1,725 @@
+#VRML_SIM R2027a utf8
+
+WorldInfo {
+  title "Robot balancin con control PID"
+  coordinateSystem "ENU"
+  basicTimeStep 8
+  contactProperties [
+    ContactProperties { material1 "llanta" material2 "piso" coulombFriction [ 1.2 ] bounce 0 }
+    ContactProperties { material1 "cuerpo" material2 "piso" coulombFriction [ 0.6 ] bounce 0.05 bounceVelocity 0.05 }
+    ContactProperties { material1 "llanta" material2 "default" coulombFriction [ 1.0 ] bounce 0 }
+  ]
+}
+Viewpoint {
+  fieldOfView 0.85
+  orientation -0.14719 0.31638 0.93715 0.92159
+  position -0.8 -0.95 0.52
+}
+Background {
+  skyColor [ 0.58 0.76 0.95 ]
+}
+DirectionalLight {
+  ambientIntensity 0.55
+  direction -0.35 -0.45 -1
+  intensity 1.5
+  castShadows TRUE
+}
+DirectionalLight {
+  ambientIntensity 0
+  direction 0.5 0.3 -0.6
+  intensity 0.5
+}
+DEF ESCENARIO Group {
+  children [
+    Group {
+      children [
+        Solid {
+          translation 0 0 -0.05
+          name "piso"
+          contactMaterial "piso"
+          children [
+            Shape {
+              appearance PBRAppearance { baseColor 0.95 0.95 0.95 roughness 0.9 metalness 0 }
+              geometry Box { size 6 1.5 0.1 }
+            }
+          ]
+          boundingObject Box { size 6 1.5 0.1 }
+        }
+        Shape {
+          appearance PBRAppearance { baseColor 0.55 0.55 0.58 roughness 0.9 metalness 0 }
+          geometry IndexedFaceSet {
+            coord Coordinate {
+              point [
+                -3 -0.75 0.001,
+                -2.75 -0.75 0.001,
+                -2.5 -0.75 0.001,
+                -2.25 -0.75 0.001,
+                -2 -0.75 0.001,
+                -1.75 -0.75 0.001,
+                -1.5 -0.75 0.001,
+                -1.25 -0.75 0.001,
+                -1 -0.75 0.001,
+                -0.75 -0.75 0.001,
+                -0.5 -0.75 0.001,
+                -0.25 -0.75 0.001,
+                0 -0.75 0.001,
+                0.25 -0.75 0.001,
+                0.5 -0.75 0.001,
+                0.75 -0.75 0.001,
+                1 -0.75 0.001,
+                1.25 -0.75 0.001,
+                1.5 -0.75 0.001,
+                1.75 -0.75 0.001,
+                2 -0.75 0.001,
+                2.25 -0.75 0.001,
+                2.5 -0.75 0.001,
+                2.75 -0.75 0.001,
+                3 -0.75 0.001,
+                -3 -0.5 0.001,
+                -2.75 -0.5 0.001,
+                -2.5 -0.5 0.001,
+                -2.25 -0.5 0.001,
+                -2 -0.5 0.001,
+                -1.75 -0.5 0.001,
+                -1.5 -0.5 0.001,
+                -1.25 -0.5 0.001,
+                -1 -0.5 0.001,
+                -0.75 -0.5 0.001,
+                -0.5 -0.5 0.001,
+                -0.25 -0.5 0.001,
+                0 -0.5 0.001,
+                0.25 -0.5 0.001,
+                0.5 -0.5 0.001,
+                0.75 -0.5 0.001,
+                1 -0.5 0.001,
+                1.25 -0.5 0.001,
+                1.5 -0.5 0.001,
+                1.75 -0.5 0.001,
+                2 -0.5 0.001,
+                2.25 -0.5 0.001,
+                2.5 -0.5 0.001,
+                2.75 -0.5 0.001,
+                3 -0.5 0.001,
+                -3 -0.25 0.001,
+                -2.75 -0.25 0.001,
+                -2.5 -0.25 0.001,
+                -2.25 -0.25 0.001,
+                -2 -0.25 0.001,
+                -1.75 -0.25 0.001,
+                -1.5 -0.25 0.001,
+                -1.25 -0.25 0.001,
+                -1 -0.25 0.001,
+                -0.75 -0.25 0.001,
+                -0.5 -0.25 0.001,
+                -0.25 -0.25 0.001,
+                0 -0.25 0.001,
+                0.25 -0.25 0.001,
+                0.5 -0.25 0.001,
+                0.75 -0.25 0.001,
+                1 -0.25 0.001,
+                1.25 -0.25 0.001,
+                1.5 -0.25 0.001,
+                1.75 -0.25 0.001,
+                2 -0.25 0.001,
+                2.25 -0.25 0.001,
+                2.5 -0.25 0.001,
+                2.75 -0.25 0.001,
+                3 -0.25 0.001,
+                -3 0 0.001,
+                -2.75 0 0.001,
+                -2.5 0 0.001,
+                -2.25 0 0.001,
+                -2 0 0.001,
+                -1.75 0 0.001,
+                -1.5 0 0.001,
+                -1.25 0 0.001,
+                -1 0 0.001,
+                -0.75 0 0.001,
+                -0.5 0 0.001,
+                -0.25 0 0.001,
+                0 0 0.001,
+                0.25 0 0.001,
+                0.5 0 0.001,
+                0.75 0 0.001,
+                1 0 0.001,
+                1.25 0 0.001,
+                1.5 0 0.001,
+                1.75 0 0.001,
+                2 0 0.001,
+                2.25 0 0.001,
+                2.5 0 0.001,
+                2.75 0 0.001,
+                3 0 0.001,
+                -3 0.25 0.001,
+                -2.75 0.25 0.001,
+                -2.5 0.25 0.001,
+                -2.25 0.25 0.001,
+                -2 0.25 0.001,
+                -1.75 0.25 0.001,
+                -1.5 0.25 0.001,
+                -1.25 0.25 0.001,
+                -1 0.25 0.001,
+                -0.75 0.25 0.001,
+                -0.5 0.25 0.001,
+                -0.25 0.25 0.001,
+                0 0.25 0.001,
+                0.25 0.25 0.001,
+                0.5 0.25 0.001,
+                0.75 0.25 0.001,
+                1 0.25 0.001,
+                1.25 0.25 0.001,
+                1.5 0.25 0.001,
+                1.75 0.25 0.001,
+                2 0.25 0.001,
+                2.25 0.25 0.001,
+                2.5 0.25 0.001,
+                2.75 0.25 0.001,
+                3 0.25 0.001,
+                -3 0.5 0.001,
+                -2.75 0.5 0.001,
+                -2.5 0.5 0.001,
+                -2.25 0.5 0.001,
+                -2 0.5 0.001,
+                -1.75 0.5 0.001,
+                -1.5 0.5 0.001,
+                -1.25 0.5 0.001,
+                -1 0.5 0.001,
+                -0.75 0.5 0.001,
+                -0.5 0.5 0.001,
+                -0.25 0.5 0.001,
+                0 0.5 0.001,
+                0.25 0.5 0.001,
+                0.5 0.5 0.001,
+                0.75 0.5 0.001,
+                1 0.5 0.001,
+                1.25 0.5 0.001,
+                1.5 0.5 0.001,
+                1.75 0.5 0.001,
+                2 0.5 0.001,
+                2.25 0.5 0.001,
+                2.5 0.5 0.001,
+                2.75 0.5 0.001,
+                3 0.5 0.001,
+                -3 0.75 0.001,
+                -2.75 0.75 0.001,
+                -2.5 0.75 0.001,
+                -2.25 0.75 0.001,
+                -2 0.75 0.001,
+                -1.75 0.75 0.001,
+                -1.5 0.75 0.001,
+                -1.25 0.75 0.001,
+                -1 0.75 0.001,
+                -0.75 0.75 0.001,
+                -0.5 0.75 0.001,
+                -0.25 0.75 0.001,
+                0 0.75 0.001,
+                0.25 0.75 0.001,
+                0.5 0.75 0.001,
+                0.75 0.75 0.001,
+                1 0.75 0.001,
+                1.25 0.75 0.001,
+                1.5 0.75 0.001,
+                1.75 0.75 0.001,
+                2 0.75 0.001,
+                2.25 0.75 0.001,
+                2.5 0.75 0.001,
+                2.75 0.75 0.001,
+                3 0.75 0.001
+              ]
+            }
+            coordIndex [
+              1 2 27 26 -1
+              3 4 29 28 -1
+              5 6 31 30 -1
+              7 8 33 32 -1
+              9 10 35 34 -1
+              11 12 37 36 -1
+              13 14 39 38 -1
+              15 16 41 40 -1
+              17 18 43 42 -1
+              19 20 45 44 -1
+              21 22 47 46 -1
+              23 24 49 48 -1
+              25 26 51 50 -1
+              27 28 53 52 -1
+              29 30 55 54 -1
+              31 32 57 56 -1
+              33 34 59 58 -1
+              35 36 61 60 -1
+              37 38 63 62 -1
+              39 40 65 64 -1
+              41 42 67 66 -1
+              43 44 69 68 -1
+              45 46 71 70 -1
+              47 48 73 72 -1
+              51 52 77 76 -1
+              53 54 79 78 -1
+              55 56 81 80 -1
+              57 58 83 82 -1
+              59 60 85 84 -1
+              61 62 87 86 -1
+              63 64 89 88 -1
+              65 66 91 90 -1
+              67 68 93 92 -1
+              69 70 95 94 -1
+              71 72 97 96 -1
+              73 74 99 98 -1
+              75 76 101 100 -1
+              77 78 103 102 -1
+              79 80 105 104 -1
+              81 82 107 106 -1
+              83 84 109 108 -1
+              85 86 111 110 -1
+              87 88 113 112 -1
+              89 90 115 114 -1
+              91 92 117 116 -1
+              93 94 119 118 -1
+              95 96 121 120 -1
+              97 98 123 122 -1
+              101 102 127 126 -1
+              103 104 129 128 -1
+              105 106 131 130 -1
+              107 108 133 132 -1
+              109 110 135 134 -1
+              111 112 137 136 -1
+              113 114 139 138 -1
+              115 116 141 140 -1
+              117 118 143 142 -1
+              119 120 145 144 -1
+              121 122 147 146 -1
+              123 124 149 148 -1
+              125 126 151 150 -1
+              127 128 153 152 -1
+              129 130 155 154 -1
+              131 132 157 156 -1
+              133 134 159 158 -1
+              135 136 161 160 -1
+              137 138 163 162 -1
+              139 140 165 164 -1
+              141 142 167 166 -1
+              143 144 169 168 -1
+              145 146 171 170 -1
+              147 148 173 172 -1
+            ]
+          }
+        }
+        Solid {
+          translation 0 0.8 0.1
+          name "pared_norte"
+          children [
+            Shape {
+              appearance PBRAppearance { baseColor 0.18 0.22 0.32 roughness 0.7 metalness 0 }
+              geometry Box { size 6.2 0.1 0.2 }
+            }
+            Transform {
+              translation 0 0 0.07
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 1 0.75 0.05 roughness 0.6 metalness 0 }
+                  geometry Box { size 6.204 0.104 0.04 }
+                }
+              ]
+            }
+          ]
+          boundingObject Box { size 6.2 0.1 0.2 }
+        }
+        Solid {
+          translation 0 -0.8 0.1
+          name "pared_sur"
+          children [
+            Shape {
+              appearance PBRAppearance { baseColor 0.18 0.22 0.32 roughness 0.7 metalness 0 }
+              geometry Box { size 6.2 0.1 0.2 }
+            }
+            Transform {
+              translation 0 0 0.07
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 1 0.75 0.05 roughness 0.6 metalness 0 }
+                  geometry Box { size 6.204 0.104 0.04 }
+                }
+              ]
+            }
+          ]
+          boundingObject Box { size 6.2 0.1 0.2 }
+        }
+        Solid {
+          translation 3.05 0 0.1
+          name "pared_este"
+          children [
+            Shape {
+              appearance PBRAppearance { baseColor 0.18 0.22 0.32 roughness 0.7 metalness 0 }
+              geometry Box { size 0.1 1.7 0.2 }
+            }
+            Transform {
+              translation 0 0 0.07
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 1 0.75 0.05 roughness 0.6 metalness 0 }
+                  geometry Box { size 0.104 1.704 0.04 }
+                }
+              ]
+            }
+          ]
+          boundingObject Box { size 0.1 1.7 0.2 }
+        }
+        Solid {
+          translation -3.05 0 0.1
+          name "pared_oeste"
+          children [
+            Shape {
+              appearance PBRAppearance { baseColor 0.18 0.22 0.32 roughness 0.7 metalness 0 }
+              geometry Box { size 0.1 1.7 0.2 }
+            }
+            Transform {
+              translation 0 0 0.07
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 1 0.75 0.05 roughness 0.6 metalness 0 }
+                  geometry Box { size 0.104 1.704 0.04 }
+                }
+              ]
+            }
+          ]
+          boundingObject Box { size 0.1 1.7 0.2 }
+        }
+      ]
+    }
+    Group {
+      children [
+        Solid {
+          translation 0 0 0.004
+          name "marca_centro"
+          children [
+            Transform {
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 1 0.8 0.1 roughness 0.6 metalness 0 }
+                  geometry Box { size 0.5 0.03 0.002 }
+                }
+              ]
+            }
+            Transform {
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 1 0.8 0.1 roughness 0.6 metalness 0 }
+                  geometry Box { size 0.03 0.5 0.002 }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+Robot {
+  translation -1.5342933374602499e-27 1.01804018548732e-08 -0.0002554523999856728
+  rotation 0.9999999999999999 1.6715678849146054e-09 -9.883462575014955e-15 9.550620639349927e-14
+  children [
+    # ===== DISENO VISUAL (sin fisica) =====
+    Pose {
+      translation 0 0 0.07
+      children [
+        Shape {
+          appearance PBRAppearance { baseColor 0.14 0.16 0.19 roughness 0.55 metalness 0.2 }
+          geometry Box { size 0.05 0.06 0.03 }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0.045 0.07
+      rotation 1 0 0 1.5708
+      children [
+        Shape {
+          appearance PBRAppearance { baseColor 0.62 0.64 0.68 roughness 0.35 metalness 0.8 }
+          geometry Cylinder { height 0.03 radius 0.0135 }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0.089 0.07
+      children [
+        Shape {
+          appearance PBRAppearance { baseColor 0.93 0.78 0.12 roughness 0.45 metalness 0.0 }
+          geometry Box { size 0.04 0.058 0.036 }
+        }
+      ]
+    }
+    Pose {
+      translation 0 -0.045 0.07
+      rotation 1 0 0 1.5708
+      children [
+        Shape {
+          appearance PBRAppearance { baseColor 0.62 0.64 0.68 roughness 0.35 metalness 0.8 }
+          geometry Cylinder { height 0.03 radius 0.0135 }
+        }
+      ]
+    }
+    Pose {
+      translation 0 -0.089 0.07
+      children [
+        Shape {
+          appearance PBRAppearance { baseColor 0.93 0.78 0.12 roughness 0.45 metalness 0.0 }
+          geometry Box { size 0.04 0.058 0.036 }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.0865
+      children [
+        Shape {
+          appearance PBRAppearance { baseColor 0.2 0.22 0.26 roughness 0.5 metalness 0.2 }
+          geometry Box { size 0.08 0.06 0.004 }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.23825
+      children [
+        Shape {
+          appearance PBRAppearance { baseColor 0.2 0.22 0.26 roughness 0.5 metalness 0.2 }
+          geometry Box { size 0.08 0.06 0.004 }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.39
+      children [
+        Shape {
+          appearance PBRAppearance { baseColor 0.2 0.22 0.26 roughness 0.5 metalness 0.2 }
+          geometry Box { size 0.08 0.06 0.004 }
+        }
+      ]
+    }
+    Pose {
+      translation 0.0335 0.0235 0.23825
+      children [
+        Shape {
+          appearance PBRAppearance { baseColor 0.72 0.76 0.85 roughness 0.4 metalness 0.3 }
+          geometry Box { size 0.005 0.005 0.3035 }
+        }
+      ]
+    }
+    Pose {
+      translation 0.0335 -0.0235 0.23825
+      children [
+        Shape {
+          appearance PBRAppearance { baseColor 0.72 0.76 0.85 roughness 0.4 metalness 0.3 }
+          geometry Box { size 0.005 0.005 0.3035 }
+        }
+      ]
+    }
+    Pose {
+      translation -0.0335 0.0235 0.23825
+      children [
+        Shape {
+          appearance PBRAppearance { baseColor 0.72 0.76 0.85 roughness 0.4 metalness 0.3 }
+          geometry Box { size 0.005 0.005 0.3035 }
+        }
+      ]
+    }
+    Pose {
+      translation -0.0335 -0.0235 0.23825
+      children [
+        Shape {
+          appearance PBRAppearance { baseColor 0.72 0.76 0.85 roughness 0.4 metalness 0.3 }
+          geometry Box { size 0.005 0.005 0.3035 }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.2627
+      children [
+        Shape {
+          appearance PBRAppearance { baseColor 0.1 0.11 0.13 roughness 0.6 metalness 0.0 }
+          geometry Box { size 0.05 0.034 0.045 }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.2422
+      children [
+        Shape {
+          appearance PBRAppearance { baseColor 0.8 0.1 0.1 roughness 0.5 metalness 0.0 }
+          geometry Box { size 0.052 0.036 0.004 }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.3935
+      children [
+        Shape {
+          appearance PBRAppearance { baseColor 0.15 0.35 0.7 roughness 0.4 metalness 0.0 }
+          geometry Box { size 0.07 0.046 0.003 }
+        }
+      ]
+    }
+    Pose {
+      translation 0.015 0 0.398
+      children [
+        Shape {
+          appearance PBRAppearance { baseColor 0.05 0.05 0.05 roughness 0.6 metalness 0.0 }
+          geometry Box { size 0.014 0.014 0.006 }
+        }
+      ]
+    }
+    InertialUnit {
+      name "imu"
+    }
+    Gyro {
+    }
+    Accelerometer {
+    }
+    # ===== PANEL DE FLECHAS (Overlays > balancin > panel) =====
+    Display {
+      name "panel"
+      width 240
+      height 160
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        position -8.881784197001252e-16
+        axis 0 1 0
+        anchor 0 0.14 0.07
+      }
+      device [
+        RotationalMotor {
+          name "left wheel motor"
+          maxVelocity 100
+          maxTorque 100
+        }
+        PositionSensor {
+          name "left wheel sensor"
+        }
+      ]
+      endPoint Solid {
+        translation 0 0.14 0.07
+        rotation 1 1.3544754661900913e-10 -1.3544754661833514e-10 1.5707963267900964
+        children [
+          Shape {
+            appearance PBRAppearance { baseColor 0.12 0.12 0.13 roughness 0.9 metalness 0 }
+            geometry Cylinder { height 0.04 radius 0.07 }
+          }
+          Shape {
+            appearance PBRAppearance { baseColor 0.45 0.47 0.52 roughness 0.4 metalness 0.5 }
+            geometry Cylinder { height 0.042 radius 0.045 }
+          }
+          Shape {
+            appearance PBRAppearance { baseColor 0.9 0.45 0.1 roughness 0.4 metalness 0 }
+            geometry Cylinder { height 0.046 radius 0.012 }
+          }
+          Pose {
+            translation 0.03 0 0
+            children [
+              Shape {
+                appearance PBRAppearance { baseColor 0.9 0.45 0.1 roughness 0.4 metalness 0 }
+                geometry Box { size 0.02 0.006 0.044 }
+              }
+            ]
+          }
+        ]
+        name "left wheel"
+        boundingObject Cylinder {
+          height 0.04
+          radius 0.07
+          subdivision 24
+        }
+        physics Physics {
+          density -1
+          mass 0.18
+        }
+        linearVelocity 5.415736721153094e-23 -1.3847883346535231e-13 -4.4904435627557673e-13
+        angularVelocity 5.449075902190456e-15 7.737519632568497e-22 -1.323035565515937e-24
+      }
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        position -8.881784197001252e-16
+        axis 0 1 0
+        anchor 0 -0.14 0.07
+      }
+      device [
+        RotationalMotor {
+          name "right wheel motor"
+          maxVelocity 100
+          maxTorque 100
+        }
+        PositionSensor {
+          name "right wheel sensor"
+        }
+      ]
+      endPoint Solid {
+        translation 0 -0.14 0.07
+        rotation 1 1.3544819254604363e-10 -1.3544819254536765e-10 1.5707963267900944
+        children [
+          Shape {
+            appearance PBRAppearance { baseColor 0.12 0.12 0.13 roughness 0.9 metalness 0 }
+            geometry Cylinder { height 0.04 radius 0.07 }
+          }
+          Shape {
+            appearance PBRAppearance { baseColor 0.45 0.47 0.52 roughness 0.4 metalness 0.5 }
+            geometry Cylinder { height 0.042 radius 0.045 }
+          }
+          Shape {
+            appearance PBRAppearance { baseColor 0.9 0.45 0.1 roughness 0.4 metalness 0 }
+            geometry Cylinder { height 0.046 radius 0.012 }
+          }
+          Pose {
+            translation 0.03 0 0
+            children [
+              Shape {
+                appearance PBRAppearance { baseColor 0.9 0.45 0.1 roughness 0.4 metalness 0 }
+                geometry Box { size 0.02 0.006 0.044 }
+              }
+            ]
+          }
+        ]
+        name "right wheel"
+        boundingObject Cylinder {
+          height 0.04
+          radius 0.07
+          subdivision 24
+        }
+        physics Physics {
+          density -1
+          mass 0.18
+        }
+        linearVelocity 5.415754933464952e-23 1.3738343968485845e-13 -4.5200332877366217e-13
+        angularVelocity 1.1352841374415477e-14 7.737519885067711e-22 1.2598369586872493e-24
+      }
+    }
+  ]
+  name "balancing bot"
+  supervisor TRUE
+  boundingObject Group {
+    children [
+      Pose {
+        translation 0 0 0.071
+        children [
+          Box {
+            size 0.03 0.24 0.03
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 0.22
+        children [
+          Box {
+            size 0.08 0.06 0.3
+          }
+        ]
+      }
+    ]
+  }
+  physics Physics {
+    density -1
+    mass 2.2
+    centerOfMass [
+      0 0 0.24
+    ]
+  }
+  controller "p_control"
+  linearVelocity 1.8569376025065817e-22 -2.027022276967339e-15 -4.593726107763934e-13
+  angularVelocity 4.792429345217685e-15 7.737527176055526e-22 -1.0032759578287989e-26
+}
