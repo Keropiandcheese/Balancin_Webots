@@ -1,6 +1,6 @@
 # Robot Balancín en Webots
 
-Simulación de un robot de dos ruedas que se mantiene en equilibrio sobre sus ruedas (tipo "segway"), programado en Python dentro de Webots. Incluye un control PD interno para el balance, un control externo de centrado por velocidad, control manual con el teclado, calibración y scripts para analizar la telemetría.
+Simulación de un robot de dos ruedas que se mantiene en equilibrio sobre sus ruedas (tipo "pendulo invertido"), programado en Python dentro de Webots. Incluye un control PD interno para el balance, un control externo de centrado por velocidad, control manual con el teclado, calibración y scripts para analizar la telemetría.
 
 ## Estructura del proyecto
 
@@ -18,9 +18,6 @@ Balancin/
         ├── balance_log.csv        # Registro generado por la simulación
         └── balance_log.png        # Gráfica generada a partir del registro
 ```
-
-## Requisitos
-
 ### Software
 
 | Programa | Versión recomendada | Para qué sirve |
